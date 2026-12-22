@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SamawatLab · Mujayyab Universal P1.10</title>
+<style>
+:root{--ink:#19323e;--muted:#58717b;--teal:#087e7b;--gold:#ba6c26;--line:#d5dfde;--bg:#efefea;--card:#fff;--soft:#def1ed}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:#19323e;color:white;padding:19px clamp(16px,4vw,56px);display:flex;justify-content:space-between;align-items:center;gap:10px}header strong{font-size:14px;letter-spacing:.13em}header span{font-size:12px;color:#c9d9d9}main{max-width:1510px;margin:auto;padding:26px clamp(14px,3vw,38px) 32px}h1{font-size:clamp(27px,3.3vw,43px);letter-spacing:-.038em;margin:0 0 7px;font-weight:760}.subtitle{margin:0 0 22px;color:var(--muted);max-width:890px;line-height:1.5}.layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);gap:17px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden}.card-head{padding:17px 20px 9px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.card-head h2{font-size:17px;margin:0}.hint{font-size:12px;color:var(--muted)}.diagram{display:block;width:100%;height:auto}.readings{display:flex;gap:10px;padding:0 18px 16px;flex-wrap:wrap}.readings span{background:#edf5f1;color:var(--teal);border:1px solid #d7e8e1;padding:6px 10px;border-radius:7px;font-size:13px;font-variant-numeric:tabular-nums}.control{padding:21px;display:flex;flex-direction:column;gap:16px}.control h2{margin:0;font-size:18px}.control label{font-size:13px;font-weight:700;display:block}.rangehead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;gap:10px}.rangehead output{font-weight:750;font-size:15px;color:var(--teal);font-variant-numeric:tabular-nums}.range-row{display:flex;align-items:center;gap:11px}input[type=range]{width:100%;accent-color:var(--teal);cursor:pointer;margin:7px 0}input[type=number]{width:83px;padding:8px 5px;border:1px solid var(--line);border-radius:7px;font-size:16px;color:var(--ink);background:white}input:disabled{opacity:.45;cursor:not-allowed}button{border:1px solid var(--line);background:white;border-radius:8px;padding:9px 10px;color:var(--ink);font:inherit;font-size:12px;font-weight:650;cursor:pointer;touch-action:manipulation}button:hover{border-color:var(--teal);color:var(--teal)}.presets{display:flex;gap:7px;flex-wrap:wrap;margin-top:5px}.modes{display:grid;grid-template-columns:1fr 1fr;gap:7px}.mode.active{background:#147e7a;color:white;border-color:#147e7a}.rule{padding-top:13px;border-top:1px solid var(--line)}.small{font-size:12px;line-height:1.5;color:var(--muted);margin:5px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button:first-child{background:#f0f7f3}.status{background:#f9f4e9;border:1px solid #ead7b8;border-radius:8px;font-size:12px;line-height:1.5;padding:10px 11px;color:#73532d}.views{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:17px}.views svg{touch-action:none;cursor:grab}.views svg:active{cursor:grabbing}.details{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:17px}.detail{padding:20px}.detail h2{font-size:16px;margin:0 0 10px}.detail p,.detail li{font-size:13px;line-height:1.6;color:var(--muted)}.detail ul{padding-left:18px;margin:0}table{width:100%;border-collapse:collapse;font-size:13px}td{border-bottom:1px solid var(--line);padding:8px 0}td:last-child{text-align:right;font-weight:650}.bom th{text-align:left;background:#edf5f1;padding:8px;border-bottom:1px solid var(--line)}.bom td{padding:8px;vertical-align:top}.bom td:last-child{text-align:left;font-weight:400}.bom td:nth-child(2){white-space:nowrap}footer{font-size:12px;color:var(--muted);margin:19px 0 0;line-height:1.6}.diagram text{font-family:system-ui,sans-serif}.key{display:flex;gap:13px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:baseline}@media(max-width:800px){.layout,.views,.details{grid-template-columns:1fr}.control{padding:18px;gap:14px}header{padding:15px}.card-head{padding:14px 15px 8px}main{padding-top:20px}.hint{font-size:11px}input[type=range]{min-height:26px}}
+</style>
+</head>
+<body>
+<header><strong>SAMAWATLAB</strong><span>INSTRUMENT STUDIO &nbsp; / &nbsp; P1.10 KONSEP</span></header>
+<main>
+<h1>Mujayyab Universal P1.10</h1>
+<p class="subtitle">Teleskop tetap dekat pengamat. Pemberat kompak menempel di tepi siku yang kosong, dengan braket ke rangka belakang Rubu’. Tidak ada lengan yang melewati poros O atau arah bidik. Ukuran Rubu’ dan dial azimut tetap parametrik.</p>
+<div class="layout">
+<section class="card"><div class="card-head"><h2>Rakitan instrumen</h2><div class="actions"><button id="observerView">Sisi pengamat</button><button id="readView">Sisi baca</button><button id="rearView">Sisi mekanik</button><button id="camera">Putar kamera 45°</button><button id="cutaway" aria-pressed="true">Tampilkan pelindung</button></div></div>
+<svg id="iso" class="diagram" viewBox="0 0 860 740" role="img" aria-label="Rakitan tiga dimensi skematik Mujayyab Universal"></svg>
+<div class="readings" style="padding-top:5px"><span style="background:#19323e;color:#fff;border-color:#19323e">Dial tengah tetap</span><span style="background:#d5e8df;color:#19323e">Deck atas putar</span><span style="background:#f1dfc6;color:#714317;border-color:#d5b18a">Gear bawah putar</span><span id="chipA"></span><span id="chipH"></span><span id="chipM"></span></div></section>
+<section class="card control" aria-label="Kontrol simulasi"><h2>Atur instrumen</h2>
+<div class="rule"><label for="radiusR">Radius Rubu’ (mm)</label><select id="radiusR" style="width:100%;padding:9px;margin:5px 0;border:1px solid #d5dfde;border-radius:8px;font:inherit"><option>180</option><option>200</option><option selected>220</option><option>240</option><option>260</option><option>280</option><option>300</option></select>
+<label for="diamA">Diameter dial azimut (mm)</label><select id="diamA" style="width:100%;padding:9px;margin:5px 0;border:1px solid #d5dfde;border-radius:8px;font:inherit"><option>340</option><option selected>360</option><option>400</option><option>440</option><option>480</option><option>520</option><option>560</option><option>600</option></select><p class="small" id="sizeInfo"></p></div>
+<div class="rule"><label>Optik dan penyeimbang</label>
+<div class="rangehead"><label for="scopeBack">Geser teleskop ke belakang</label><output id="scopeOut"></output></div><input id="scopeBack" type="range" min="0" max="78" step="1" value="40">
+<div class="rangehead"><label for="scopeMass">Massa teleskop + dudukan (kg)</label><output id="scopeMassOut"></output></div><input id="scopeMass" type="range" min=".1" max="1" step=".05" value=".35">
+<div class="rangehead"><label for="reach">Posisi pusat pemberat sepanjang sisi kosong</label><output id="reachOut"></output></div><input id="reach" type="range" min="80" max="175" step="1" value="125">
+<label for="cwMode">Mode penyeimbang</label><select id="cwMode" style="width:100%;padding:9px;margin:5px 0;border:1px solid #d5dfde;border-radius:8px;font:inherit"><option value="auto">Otomatis · samakan massa optik (sebatas ruang)</option><option value="manual">Massa diatur manual</option><option value="off">Tanpa pemberat (bandingkan)</option></select>
+<div class="rangehead"><label for="cwMass">Massa pemberat (kg)</label><output id="cwOut"></output></div><input id="cwMass" type="range" min="0" max="1" step=".01" value=".35" disabled><p class="small" id="balanceInfo"></p></div><div><label>Posisi sisi baca terhadap arah bidik</label><div class="modes" style="margin-top:8px"><button id="faceRight" class="mode active" aria-pressed="true">Kanan</button><button id="faceLeft" class="mode" aria-pressed="false">Kiri</button></div><p class="small" id="faceInfo"></p></div>
+<div><div class="rangehead"><label for="az">Azimut</label><output id="azOut"></output></div><div class="range-row"><input id="az" type="range" min="0" max="359.99" step=".01" value="120"><input aria-label="Azimut derajat" id="azNum" type="number" step=".01" min="0" max="359.99" value="120"></div><div class="presets"><button data-a="0">U · 0°</button><button data-a="90">T · 90°</button><button data-a="180">S · 180°</button><button data-a="270">B · 270°</button></div></div>
+<div><div class="rangehead"><label for="el">Elevasi Rubu’</label><output id="elOut"></output></div><div class="range-row"><input id="el" type="range" min="0" max="90" step=".01" value="40"><input aria-label="Elevasi derajat" id="elNum" type="number" min="0" max="90" step=".01" value="40"></div><div class="presets"><button data-h="0">0°</button><button data-h="30">30°</button><button data-h="45">45°</button><button data-h="90">90°</button></div></div>
+<div class="rule"><label>Knob penggerak halus</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+<div style="border:1px solid #d5dfde;border-radius:10px;padding:10px;text-align:center"><strong style="font-size:13px">Elevasi</strong><svg id="knobH" style="display:block;width:82px;margin:auto;touch-action:none;cursor:grab" viewBox="0 0 100 100" role="slider" tabindex="0" aria-label="Knob elevasi"></svg><div class="presets" style="justify-content:center"><button data-turn="h,-1">−1 putaran</button><button data-turn="h,1">+1 putaran</button></div><p class="small" id="ratioH"></p></div>
+<div style="border:1px solid #d5dfde;border-radius:10px;padding:10px;text-align:center"><strong style="font-size:13px">Azimut</strong><svg id="knobA" style="display:block;width:82px;margin:auto;touch-action:none;cursor:grab" viewBox="0 0 100 100" role="slider" tabindex="0" aria-label="Knob azimut"></svg><div class="presets" style="justify-content:center"><button data-turn="A,-1">−1 putaran</button><button data-turn="A,1">+1 putaran</button></div><p class="small" id="ratioA"></p></div>
+</div><p class="small">Seret knob melingkar, gunakan panah keyboard, atau tombol satu putaran. Slider menyimulasikan gerak kasar virtual; fisik perlu kopling/pelepas pinion yang terkunci kembali.</p></div>
+<div class="rule"><label>Mode penggaris</label><div class="modes" style="margin:8px 0"><button id="gravity" class="mode active">Gravitasi</button><button id="manual" class="mode">Kalkulasi manual</button></div><div class="rangehead"><label for="theta">Sudut penggaris θ</label><output id="thetaOut"></output></div><input id="theta" type="range" min="0" max="90" step=".1" value="50" disabled><div class="rangehead"><label for="cursor">Posisi penanda (0–60)</label><output id="cursorOut"></output></div><input id="cursor" type="range" min="3" max="60" step=".1" value="36"><p class="small" id="modeInfo"></p></div>
+<div class="status" id="status"></div><div class="actions"><button id="reset">Reset posisi</button><button id="animate">Simulasi ayunan</button></div>
+</section></div>
+<div class="views">
+<section class="card"><div class="card-head"><h2>Tampak samping</h2><span class="hint">Seret pelat atau arah bidik</span></div><svg id="side" class="diagram" viewBox="0 0 620 505" aria-label="Tampak samping dengan rubu berputar" role="img"></svg></section>
+<section class="card"><div class="card-head"><h2>Tampak atas · azimut</h2><span class="hint">Seret untuk memutar bagian atas</span></div><svg id="top" class="diagram" viewBox="0 0 620 425" aria-label="Tampak atas dengan deck berputar, dial tengah dan knob azimut tetap" role="img"></svg></section>
+</div>
+<section class="card" style="margin-top:17px"><div class="card-head"><h2>Detail sistem penunjang dan transmisi</h2><span class="hint">Skematik teknis · dimensi awal, bukan gambar produksi</span></div><svg id="mech" class="diagram" viewBox="0 0 1100 690" role="img" aria-label="Potongan mounting dan azimut tiga lapis dengan poros pusat"></svg></section>
+<div class="details"><section class="card detail"><h2>Cara kerja transmisi</h2><ul>
+<li><strong>Elevasi:</strong> knob belakang → poros ekstensi → reduktor worm 30:1 → pinion lurus Z18 → sektor sesuai radius Rubu’. Pada sisi baca kanan, sektor, rel dan kolom berada di kiri pengamat. Sektor dipasang dengan baut pada rangka kipas berbahan aluminium; rangka mengikat poros O, busur dan pelat Rubu’.</li>
+<li><strong>Azimut:</strong> knob bawah tetap → reduktor worm 30:1 yang dibaut pada rangka → pinion Z18 pada pusat yang tetap → roda gigi bawah sesuai diameter dial berputar → hub dan poros pusat → deck atas berputar pada sudut yang sama. Dial skala tengah terikat ke rangka melalui tiga spacer; tidak ikut berputar.</li>
+<li><strong>Penyangga:</strong> dua bearing poros elevasi, dua rol bawah pada rel terpisah, bearing putar aksial/radial di antara dial tetap dan deck atas. Poros transmisi bawah dihubungkan ke deck melalui flange, bantalan pengarah bawah harus sejajar dan tidak mengunci aksial secara berlebihan. Gear bukan penopang utama berat instrumen.</li>
+<li><strong>Pengunci:</strong> rem elevasi pada poros O dan klem azimut terpisah, stop fisik 0–90°, pelindung gigi/poros, kopling pelepas terkunci untuk gerak kasar setelah alat ditopang.</li></ul></section>
+<section class="card detail"><h2>Dimensi prototipe</h2><table id="dimTable"></table></section></div>
+<section class="card detail" style="margin-top:17px"><h2>Daftar komponen pembuatan</h2><p>Ukuran di bawah adalah spesifikasi awal untuk diskusi dengan bengkel. Cocokkan gambar katalog reduktor, bearing, poros, dan ring aktual sebelum membuat dudukan. Gigi pada simulator adalah ilustrasi, bukan profil involut siap CNC.</p><div style="overflow:auto"><table class="bom" id="bom"><thead><tr><th>Komponen</th><th>Jml</th><th>Spesifikasi / fungsi</th></tr></thead><tbody></tbody></table></div><p><button id="downloadBOM">Unduh daftar komponen (CSV)</button></p></section>
+<section class="card detail" style="margin-top:17px"><h2>Resolusi, keseimbangan dan kekuatan</h2><div id="calcDetail"></div><p>Pemberat tepi dapat mengimbangi sebagian ketidakseimbangan lateral dari optik, tetapi tidak membatalkan semua momen gravitasi elevasi. Pemberat menambah beban bearing. Pasang dengan braket berbaut ke rusuk/rangka, bukan perekat atau pelat tipis saja. Uji massa dan titik berat aktual, kelenturan, clearance, rem, dan kapasitas bantalan serta stabilitas terhadap guling sebelum digunakan.</p><p>Untuk Matahari gunakan proyeksi/bayangan terpisah, bukan membidik lewat teleskop.</p></section>
+<section class="card detail" style="margin-top:17px"><h2>Rujukan teknis</h2><ul><li><a href="https://dev-khknew.avatarsyn.com/media/izojpong/gear_guide1.pdf#page=14">KHK Gear Technical Reference, §4.1</a> — geometri spur gear standar.</li><li><a href="https://www.skf.com/uk/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-W%206004-2RS1">SKF W 6004-2RS1</a> — ukuran referensi bearing Ø20 × Ø42 × 12 mm.</li><li><a href="https://en.tt-net.tsubakimoto.co.jp/tecs/engd/gen/engd_gen_ggm_gis_sfl.asp">Tsubaki, About self-locking</a> — gunakan rem independen.</li></ul></section>
+<footer>Konsep mekanis oleh SamawatLab · Muhammad Thoyfur. P1.10 menggantikan lengan penyeimbang P1.9 dengan ballast kompak di sisi siku kosong, mempertahankan optik mundur, orientasi sisi baca, dan ukuran parametrik. Parameter massa, pusat massa rangka dan komponen adalah perkiraan konsep; tidak ada klaim uji beban fisik. Pada prototipe kanan, posisi knob elevasi di kiri belakang; arah putaran tangan perlu dikalibrasi setelah memasang transmisi. Gambar skematik, bukan pola produksi 1:1; ukuran penyangga, profil gigi, torsi pengunci, toleransi bearing, dan kestabilan harus divalidasi. Angka slider adalah sudut simulasi, bukan ketelitian alat fisik. Untuk Matahari, gunakan modul bayangan terpisah, jangan membidik langsung lewat finder scope.</footer>
+</main>
+<script>
+(()=>{"use strict";
+const $=id=>document.getElementById(id), rad=Math.PI/180, deg=180/Math.PI;
+const M={R:220,G:200,S:210,base:180,deck:165,H:280,zDeck:139,zDialBottom:100,zDialTop:110,zBearingTop:129,zGearBottom:26,zGearTop:36,zPin:31,zKnob:62,azShaftR:12.5,postR:155,postRad:9,shaft:10,span:44,cx:0,cy:0,gear:198,rail:214,azGear:120,pinion:13.5,m:1.5,zH:264,zA:160,zP:18,reducer:30,ratioH:440,ratioA:800/3,gearStart:-4*360/264,gearEnd:90+4*360/264,railStart:-9,railEnd:99,roller:12,rollerOffset:18,elKnobF:-250,elKnobR:82,azKnobF:0,azKnobR:222};
+const state={A:120,h:40,theta:50,r:36,mode:"gravity",cam:195,cut:true,face:"right",radius:220,diam:360,shift:40,scopeMass:.35,reach:125,cwMode:"auto",cwManual:.35};
+const radii=[180,200,220,240,260,280,300],diameters=[340,360,400,440,480,520,560,600];
+const g=9.80665,num=(v,d=2)=>Number(v).toLocaleString("id-ID",{minimumFractionDigits:d,maximumFractionDigits:d});
+let B={};
+function configure(){
+ const r=radii.includes(state.radius)?state.radius:220,minD=Math.max(340,2*r-80);
+ state.radius=r;state.diam=diameters.includes(state.diam)&&state.diam>=minD?state.diam:diameters.find(d=>d>=minD);
+ state.shift=Math.min(Math.max(0,state.shift),Math.min(80,r-142));
+ const base=state.diam/2,zH=Math.round(.9*r/3)*4,zA=Math.round((base-60)/3)*4;
+ Object.assign(M,{R:r,G:r*200/220,S:r*210/220,base,deck:base-15,H:r+60,gear:.75*zH,zH,azGear:.75*zA,zA,rail:r-6,postR:base-25,azKnobR:base+42,ratioH:30*zH/18,ratioA:30*zA/18,gearStart:-4*360/zH,gearEnd:90+4*360/zH});
+ // x positive toward rear along board edge; y positive into quadrant. COM estimate in mm.
+ const plate=Math.PI*r*r/4*6*2.70e-6,frame=.8*(r/220)**2,hub=.2,scope=state.scopeMass;
+ const p=4*r/(3*Math.PI),c=.48*r;
+ const mx=plate*p+frame*c+scope*(103.5+state.shift),my=plate*p+frame*c-scope*24;
+ // Compact ballast, opposite straight edge: x < 0, y > 0, mechanical face l > 0.
+ // Steel block width 36 in x; thickness 32 in lateral. Keep all corners away from gear radius.
+ const ux=0,uy=1,weightW=36,weightT=32,x=-24,l=22,rho=7.85e-6;
+ const minY=84,maxY=Math.floor(Math.sqrt(Math.pow(M.gear-17,2)-Math.pow(Math.abs(x)+weightW/2,2)));
+ const unitMass=weightW*weightT*rho;
+ const maxMass=Math.floor(Math.min(1.5,unitMass*(maxY-minY-2))*100+1e-7)/100;
+ const requested=state.cwMode==="off"?0:state.cwMode==="auto"?scope:Math.max(0,state.cwManual);
+ const mass=Math.min(requested,maxMass),weightL=mass/unitMass;
+ const yMin=Math.ceil(minY+weightL/2),yMax=Math.floor(maxY-weightL/2);
+ state.reach=clamp(state.reach,yMin,yMax);
+ const y=state.reach, bracket=mass>0?.07:0;
+ // Ballast lateral moment may oppose the finder but increases the load and generally cannot make all elevation moments vanish.
+ const remX=mx+mass*x-bracket*4,remY=my+(mass+bracket)*y;
+ const torque=(a)=>g*(-remX*Math.cos(a*rad)+remY*Math.sin(a*rad))/1000;
+ const torque0=(a)=>g*(-mx*Math.cos(a*rad)+my*Math.sin(a*rad))/1000;
+ function maxTorque(X,Y){return g*((X*Y>=0)?Math.max(Math.abs(X),Math.abs(Y)):Math.hypot(X,Y))/1000}
+ const total=plate+frame+hub+scope+bracket+mass,Q=Math.hypot(mx,my);
+ // scope at lateral -22 mm, ballast +22 mm. Other moving components have unverified lateral CG.
+ const deltaL=(-scope*22+mass*l+bracket*5); 
+ B={plate,frame,hub,mx,my,Q,ux,uy,bracket,mass,requested,x,y,l,weightL,weightW,weightT,minY,maxY,yMin,yMax,maxMass,remX,remY,total,torque,torque0,peak:maxTorque(remX,remY),peak0:maxTorque(mx,my),deltaL,scopeL:-22,opticGap:minY+6,weightR:0};
+}
+function extent(){return Math.max(M.base+70,182+state.shift+35,Math.abs(M.elKnobF)+35,M.R+25)}
+function isoScale(){return Math.min(1.12,335/extent(),495/(.91*(M.zDeck+M.H+45)+.16*extent()))}
+const C={ink:"#19323e",mute:"#607983",teal:"#087e7b",tealLight:"#c3e5df",cream:"#f3f4e8",gold:"#bc7a35",orange:"#c24b2e",grid:"#b4ceca",grid5:"#759d9c",steel:"#bcc9cb",dark:"#536b75"};
+const xy=(x,y)=>[x,y], format=n=>((Math.round(n*100)/100).toFixed(2)).replace(".",",")+"°";
+const round=n=>Math.round(n*100)/100, pstr=p=>p.map(round).join(",");
+function line(a,b,stroke=C.ink,w=1,d=""){return '<line x1="'+round(a[0])+'" y1="'+round(a[1])+'" x2="'+round(b[0])+'" y2="'+round(b[1])+'" stroke="'+stroke+'" stroke-width="'+w+'" '+(d?'stroke-dasharray="'+d+'"':'')+' stroke-linecap="round"/>'}
+function poly(arr,fill="none",stroke=C.ink,w=1,closed=true){return '<'+(closed?'polygon':'polyline')+' points="'+arr.map(pstr).join(" ")+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>'}
+function circle(p,r,fill,stroke=C.ink,w=1){return '<circle cx="'+round(p[0])+'" cy="'+round(p[1])+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'}
+function text(p,s,sz=12,fill=C.mute,anchor="middle",bold=false){return '<text x="'+round(p[0])+'" y="'+round(p[1])+'" text-anchor="'+anchor+'" font-size="'+sz+'" font-weight="'+(bold?'700':'500')+'" fill="'+fill+'">'+s+'</text>'}
+function arrow(a,b,color=C.orange,w=1.8){const ang=Math.atan2(b[1]-a[1],b[0]-a[0]);return line(a,b,color,w)+poly([b,[b[0]-9*Math.cos(ang-.45),b[1]-9*Math.sin(ang-.45)],[b[0]-9*Math.cos(ang+.45),b[1]-9*Math.sin(ang+.45)]],color,color,.7)}
+function pathPts(n,f){return Array.from({length:n+1},(_,i)=>f(i/n))}
+function ex(A=state.A){return [Math.sin(A*rad),Math.cos(A*rad)]}
+function lat(A=state.A){return [Math.cos(A*rad),-Math.sin(A*rad)]}
+function world(front,side,z,A=state.A){let e=ex(A),r=lat(A);return [e[0]*front+r[0]*side,e[1]*front+r[1]*side,z]}
+// Right is defined looking forward along the sight line. Reflect only the elevated carrier
+// in the plane of the board, never the azimuth datum or the elevation kinematics.
+function carrierSign(){return state.face==="right"?-1:1}
+function carrierWorld(front,side,z){return world(front,carrierSign()*side,z)}
+function partWorld(front,side,z,A){return A===undefined?carrierWorld(front,side,z):world(front,side,z,A)}
+function b3(x,y,lateral=0,h=state.h){const k=h*rad;x-=M.cx;y-=M.cy;return carrierWorld(-x*Math.cos(k)+y*Math.sin(k),lateral,M.zDeck+M.H-x*Math.sin(k)-y*Math.cos(k))}
+function proj(p){let a=state.cam*rad,k=isoScale();return [430-k*(p[0]*Math.cos(a)-p[1]*Math.sin(a)),570+k*(.43*(p[0]*Math.sin(a)+p[1]*Math.cos(a))-.91*p[2])]}
+function viewDepth(p){let a=state.cam*rad;return p[0]*Math.sin(a)+p[1]*Math.cos(a)+.47*p[2]}
+function boardRadius(r,a){return [r*Math.cos(a*rad),r*Math.sin(a*rad)]}
+function b2(o,x,y,h=state.h,k=.85){let a=h*rad;x-=M.cx;y-=M.cy;return [o[0]-carrierSign()*k*(-x*Math.cos(a)+y*Math.sin(a)),o[1]+k*(x*Math.sin(a)+y*Math.cos(a))]}
+function plate(draw,detail=true,rear=false){let out="";const bp=(r,a)=>draw(...boardRadius(r,a));out+=poly([draw(0,0),...pathPts(90,v=>bp(M.R,90*v)) ],rear?"#dce2df":C.cream,C.ink,1.5);
+ if(rear)return out;
+ for(let n=1;n<60;n++){let v=M.G*n/60,u=Math.sqrt(M.G*M.G-v*v),t=n%5===0;out+=line(draw(v,0),draw(v,u),t?C.grid5:C.grid,t?.65:.25);out+=line(draw(0,v),draw(u,v),t?C.grid5:C.grid,t?.65:.25)}
+ out+=poly(pathPts(90,v=>bp(M.G,90*v)),"none",C.teal,.8,false);
+ out+=poly(pathPts(90,v=>bp(M.S,90*v)),"none",C.ink,.85,false);
+ for(let a=0;a<=90;a++){out+=line(bp(M.S,a),bp(M.S-(a%10===0?5:a%5===0?3:1.5),a),C.ink,a%5===0?.7:.35);
+  if(a%15===0&&detail)out+=text(bp(M.R-3,a),String(90-a),9,C.orange,"middle",true)}
+ return out}
+function ruler(draw,detail=true,projected=false){let a=(state.mode==="gravity"?90-state.h:state.theta)*rad;const f=(r,q)=>draw(r*Math.cos(a)-q*Math.sin(a),r*Math.sin(a)+q*Math.cos(a));let out=poly([f(0,-9),f(M.R-2,-9),f(M.R-2,9),f(0,9)],"#abdcd4",C.teal,1.1);out+=line(f(0,0),f(M.R-2,0),C.teal,.9);
+ for(let n=1;n<=60;n++)out+=line(f(M.G*n/60,-8),f(M.G*n/60,n%5===0?-3:-6),C.teal,n%5===0?.6:.35)
+ let r=state.r*M.G/60;out+=poly([f(r-7,-12),f(r+7,-12),f(r+7,12),f(r-7,12)],"#fff",C.gold,1);out+=line(f(r,-12),f(r,12),C.orange,1.2);
+ if(state.mode==="gravity"){if(projected)out+=poly(pathPts(24,t=>f(M.R-33+10*Math.cos(t*2*Math.PI),10*Math.sin(t*2*Math.PI))),C.gold,C.ink,1);else out+=circle(f(M.R-33,0),8,C.gold,C.ink)}
+ out+=circle(draw(0,0),5.5,C.steel,C.ink);return out}
+function scope2(draw){
+ const d=state.shift,D=(x,y)=>draw(x+d,y);let out="";
+ // bridge along straight side, anchored to rib of board; support clips move along it
+ out+=poly([draw(40,-8),draw(Math.max(155+d,M.R-10),-8),draw(Math.max(155+d,M.R-10),-2),draw(40,-2)],C.steel,C.ink,.8);
+ for(let x of [68,148])out+=poly([D(x-5,-2),D(x+5,-2),D(x+5,-13),D(x-5,-13)],C.steel,C.ink,.7);
+ out+=poly([D(25,-40),D(180,-40),D(180,-9),D(25,-9)],C.ink,C.ink,1);
+ for(let x of [30,67,145,175])out+=poly([D(x-4,-43),D(x+4,-43),D(x+4,-6),D(x-4,-6)],C.steel,C.ink,.7);
+ out+=line(D(180,-38),D(180,-11),C.gold,2);out+=arrow(D(25,-24),D(-65,-24),C.orange,1.6);return out}
+function balance2(draw){
+ if(B.mass<=0)return "";
+ const x0=B.x-B.weightW/2,x1=B.x+B.weightW/2,y0=B.y-B.weightL/2,y1=B.y+B.weightL/2;
+ let s=poly([draw(x1,y0),draw(6,y0),draw(6,y1),draw(x1,y1)],C.steel,C.ink,.8);
+ s+=poly([draw(x0,y0),draw(x1,y0),draw(x1,y1),draw(x0,y1)],"#818f92",C.ink,1.3);
+ for(let y of [y0+Math.min(6,B.weightL/4),y1-Math.min(6,B.weightL/4)])s+=circle(draw(B.x,y),2.2,C.gold,C.ink,.7);
+ return s
+}
+function balance3(){
+ if(B.mass<=0)return "";
+ let x0=B.x-B.weightW/2,x1=B.x+B.weightW/2,y0=B.y-B.weightL/2,y1=B.y+B.weightL/2;
+ function block(x0,x1,y0,y1,l0,l1,fill){
+  let v=[];for(let i=0;i<8;i++)v.push(b3((i&1)?x1:x0,(i&2)?y1:y0,(i&4)?l1:l0));
+  let faces=[[0,1,3,2],[4,5,7,6],[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5]];
+  faces.sort((a,b)=>a.reduce((t,i)=>t+viewDepth(v[i]),0)-b.reduce((t,i)=>t+viewDepth(v[i]),0));
+  return faces.map((f,i)=>poly(f.map(j=>proj(v[j])),i===faces.length-1?fill:"#71838a",C.ink,.85)).join("");
+ }
+ let out=block(x1,8,y0,y1,3,9,C.steel)+block(x0,x1,y0,y1,B.l-B.weightT/2,B.l+B.weightT/2,"#b3bfc0");
+ // bolts are on the read-side-facing wall; bracket extends into reinforced edge on mechanical face.
+ let wall=viewDepth(b3(B.x,B.y,B.l+16))>viewDepth(b3(B.x,B.y,B.l-16))?B.l+16:B.l-16;
+ for(let y of [y0+Math.min(6,B.weightL/4),y1-Math.min(6,B.weightL/4)])out+=circle(proj(b3(B.x,y,wall)),2.3,C.gold,C.ink,.7);
+ return '<g id="compactBallast">'+out+'</g>';
+}
+function ring(center,r,z=null){return pathPts(90,v=>{let a=v*2*Math.PI;return z===null?[center[0]+r*Math.sin(a),center[1]-r*Math.cos(a)]:proj([r*Math.sin(a),r*Math.cos(a),z])})}
+function ring3(r,z){return ring(null,r,z)}
+function cylinderZ(r,z0,z1,fill){let b=ring3(r,z0),t=ring3(r,z1);return poly(b,C.steel,C.ink,1)+poly([...b,...t.slice().reverse()],C.steel,C.ink,.6)+poly(t,fill,C.ink,1.2)}
+function box(front,side,z,w,d,h,fill,A){const verts=[];for(let i=0;i<8;i++){verts.push(partWorld(front+(i&1?w/2:-w/2),side+(i&2?d/2:-d/2),z+(i&4?h:0),A))}let faces=[[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5],[4,5,7,6]];faces.sort((A,B)=>A.reduce((s,i)=>s+viewDepth(verts[i]),0)-B.reduce((s,i)=>s+viewDepth(verts[i]),0));return faces.map((f,i)=>poly(f.map(j=>proj(verts[j])),i===faces.length-1?fill:C.dark,C.ink,.85)).join("")}
+function cylinderScope(){const d=state.shift,bs=(x,y,l=0)=>b3(x+d,y,l-22);let out=poly([b3(40,-8),b3(Math.max(155+d,M.R-10),-8),b3(Math.max(155+d,M.R-10),-2),b3(40,-2)].map(proj),C.steel,C.ink,.9);for(let x of [68,148]){out+=poly([b3(x+d-5,-2,-3),b3(x+d+5,-2,-3),bs(x+5,-13),bs(x-5,-13)].map(proj),C.steel,C.ink,.9);}for(let [a,b,R,col] of [[28,178,15,C.ink],[25,32,18,C.steel],[65,72,18,C.steel],[145,151,17,C.steel],[174,182,13,C.steel]]){
+ let pa=pathPts(24,t=>bs(a,-24+R*Math.cos(t*Math.PI*2),R*Math.sin(t*Math.PI*2))),pb=pathPts(24,t=>bs(b,-24+R*Math.cos(t*Math.PI*2),R*Math.sin(t*Math.PI*2)));let faces=[];
+ for(let i=0;i<24;i++)faces.push([pa[i],pa[i+1],pb[i+1],pb[i]]);faces.sort((A,B)=>A.reduce((s,p)=>s+viewDepth(p),0)-B.reduce((s,p)=>s+viewDepth(p),0));out+=faces.map(f=>poly(f.map(proj),col,C.ink,.4)).join("");out+=poly(pa.map(proj),a===25?"#88bbc0":C.dark,C.ink,.6)}
+ out+=arrow(proj(bs(24,-24)),proj(bs(-85,-24)),C.orange,2);return out}
+
+function cylBetween(a,b,R,axis,col,A){const f=(p,t)=>{let q=t*2*Math.PI,dx=R*Math.cos(q),dy=R*Math.sin(q);return axis==="lateral"?[p[0]+dx,p[1],p[2]+dy]:[p[0],p[1]+dx,p[2]+dy]};
+ // axis points expressed in [front,lateral,z]
+ let aa=pathPts(28,t=>partWorld(...f(a,t),A)),bb=pathPts(28,t=>partWorld(...f(b,t),A));let faces=[];
+ for(let i=0;i<28;i++)faces.push([aa[i],aa[i+1],bb[i+1],bb[i]]);
+ faces.sort((A,B)=>A.reduce((s,p)=>s+viewDepth(p),0)-B.reduce((s,p)=>s+viewDepth(p),0));
+ let out=faces.map(f=>poly(f.map(proj),col,C.ink,.45)).join("");let end=viewDepth(partWorld(...a,A))>viewDepth(partWorld(...b,A))?aa:bb;
+ return out+poly(end.map(proj),col,C.ink,1.1)}
+// Spur profiles are not production curves; tips/roots + pitch are deliberately schematic.
+function outlineGear(n,r,phase,fn,start=0,count=n){let p=[];for(let i=0;i<count;i++)for(let [q,rr] of [[0,r-1.875],[.20,r+1.5],[.65,r+1.5],[.85,r-1.875]])p.push(fn(rr,(start+i+q)*360/n+phase));return p}
+function flatGear(n,r,phase,fn,center,fill=C.gold){let out=poly(outlineGear(n,r,phase,fn),fill,C.ink,.65);out+=poly(pathPts(60,t=>fn(r,360*t)),"none",C.mute,.35,false)+circle(center,3,C.dark,C.ink);return out}
+function rearGear(){
+ const f=(r,a,l)=>proj(b3(r*Math.cos(a*rad),r*Math.sin(a*rad),l));
+ let s=poly([proj(b3(0,0,5)),...pathPts(90,t=>f(M.R-9,90*t,5))],"#8ea3aa",C.ink,1.3);
+ // rigid radial skeleton, rim web, bolted pad and flanged hub (one rotating unit)
+ s+=poly([proj(b3(-28,-28,9)),proj(b3(82,-28,9)),proj(b3(82,20,9)),proj(b3(20,82,9)),proj(b3(-28,82,9))],"#647e88",C.ink,1.2);
+ for(let a of [7,45,83]){s+=line(f(24,a,10),f(M.gear-3,a,10),C.dark,13);for(let r of [.29*M.R,.62*M.R,.83*M.R])s+=circle(f(r,a,12),3.2,C.steel,C.ink,.7)}
+ // concentric continuous load-transfer web/rail; true sector spans 74 tooth pitches.
+ s+=poly([...pathPts(90,t=>f(M.gear-6,90*t,12)),...pathPts(90,t=>f(M.gear-26,90-90*t,12))],C.dark,C.ink,1);
+ let teeth=outlineGear(M.zH,M.gear,0,(r,a)=>f(r,a,21),-4,M.zH/4+8);
+ s+=poly([...teeth,...pathPts(90,t=>f(M.gear-22,M.gearEnd-(M.gearEnd-M.gearStart)*t,21))],C.gold,C.ink,.8);
+ for(let a of [5,20,35,50,65,80])s+=circle(f(M.gear-13,a,22),3,C.steel,C.ink,.6);
+ // continuous guide in another axial plane
+ s+=poly([...pathPts(100,t=>f(M.rail,-9+108*t,36)),...pathPts(100,t=>f(M.rail-6,99-108*t,36))],C.steel,C.ink,1);
+ for(let a of [8,45,82])s+=line(f(M.gear-12,a,16),f(M.R-9,a,30),C.dark,6);
+ let z=M.zDeck+M.H;
+ s+=cylBetween([0,5,z],[0,20,z],36,"lateral","#6b8e96");
+ s+=cylBetween([0,20,z],[0,31,z],21,"lateral",C.gold);
+ for(let a of [0,90,180,270])s+=circle(proj(b3(27*Math.cos(a*rad),27*Math.sin(a*rad),21)),3,C.steel,C.ink,.8);
+ return s
+}
+function gearElevation(){let z=M.zDeck+M.H-M.gear-M.pinion, f=(r,a)=>proj(carrierWorld(r*Math.sin(a*rad),21,z+r*Math.cos(a*rad)));
+ return flatGear(M.zP,M.pinion, state.h*M.zH/M.zP+10,f,proj(carrierWorld(0,21,z)));}
+function dialKnob(a,b,axis,k,A){
+ let s=cylBetween(a,b,22.5,axis,C.ink,A);
+ const n=krot[k]*rad, q=axis==="fore"?[b[0],b[1]+15*Math.cos(n),b[2]+15*Math.sin(n)]:[b[0]+15*Math.cos(n),b[1],b[2]+15*Math.sin(n)];
+ return s+line(proj(partWorld(...b,A)),proj(partWorld(...q,A)),C.gold,2.7)
+}
+function mountBody(){
+ const z=M.zDeck+M.H, f=(x,y,z)=>proj(carrierWorld(x,y,z));let s=box(-15,62,M.zDeck,152,92,12,C.steel);
+ // welded / bolted box column and gussets. Bearing housing remains stationary relative to deck.
+ s+=poly([f(-82,63,M.zDeck+12),f(28,63,M.zDeck+12),f(23,63,z-24),f(-31,63,z-24)],"#6b838c",C.ink,1.5);
+ s+=box(0,83,M.zDeck+12,60,40,M.H-34,C.dark);
+ s+=cylBetween([0,31,z],[0,103,z],33,"lateral","#7e939b");
+ s+=cylBetween([0,20,z],[0,112,z],10,"lateral",C.gold);
+ // independent brake disc at O and fixed caliper
+ s+=cylBetween([0,104,z],[0,109,z],37,"lateral",C.steel);
+ s+=box(-31,108,z-8,15,16,21,C.dark);
+ let rz=z-M.rail-M.roller;
+ s+=box(0,48,M.zDeck,84,35,rz-15-M.zDeck,C.dark)+box(0,48,rz-15,84,35,12,C.dark);
+ for(let f0 of [-M.rollerOffset,M.rollerOffset]){let zz=z-Math.sqrt((M.rail+M.roller)**2-f0*f0);s+=cylBetween([f0,31,zz],[f0,43,zz],M.roller,"lateral",C.steel);}
+ let pz=z-M.gear-M.pinion;
+ // gearbox output lateral, shaft supported; input axis parallel to fore-aft along the mechanical side.
+ s+=cylBetween([0,20,pz],[0,65,pz],5,"lateral",C.gold);
+ s+=box(0,82,M.zDeck,60,55,pz-27-M.zDeck,C.dark)+box(0,82,pz-27,56,52,54,"#65838c");
+ s+=box(-30,82,pz-20,15,48,40,C.dark);
+ s+=cylBetween([-35,82,pz],[M.elKnobF+16,82,pz],5,"fore",C.gold);
+ s+=box(-100,82,M.zDeck,16,29,pz-M.zDeck,C.steel);
+ s+=dialKnob([M.elKnobF+16,82,pz],[M.elKnobF,82,pz],"fore","h");
+ return s
+}
+// Absolute lower-frame coordinates. The knob center and pinion center never change with A.
+function aw(f,r,z){return world(f,r,z,0)}
+function azDrive(showPinion){
+ const rs=M.azGear+M.pinion,z=M.zGearTop;
+ let s='<g id="driveFixed">';
+ // bracket mechanically bolted to underside of stationary dial, not moving deck
+ s+=box(0,rs,90,52,45,10,C.dark,0);
+ s+=box(0,rs,36,52,45,54,"#65838c",0);
+ s+=cylBetween([0,rs+23,M.zKnob],[0,M.azKnobR-16,M.zKnob],5,"lateral",C.gold,0);
+ s+='</g>';
+ if(showPinion){
+ // pinion center is fixed; tooth phase is opposite to gear.
+ s+='<g id="pinionRotating">'+flatGear(M.zP,M.pinion,-state.A*M.zA/M.zP+10,(r,a)=>proj(aw(r*Math.sin(a*rad),rs+r*Math.cos(a*rad),z)),proj(aw(0,rs,z)))+'</g>';
+ }
+ s+='<g id="knobAFixedCenter">'+dialKnob([0,M.azKnobR-16,M.zKnob],[0,M.azKnobR,M.zKnob],"lateral","A",0)+'</g>';
+ return s;
+}
+function verticalAt(x,y,r,z0,z1,col){
+ let p=z=>pathPts(48,t=>proj([x+r*Math.sin(t*2*Math.PI),y+r*Math.cos(t*2*Math.PI),z]));
+ let b=p(z0),t=p(z1);return poly(b,C.dark,C.ink,.7)+poly([...b,...t.slice().reverse()],C.steel,C.ink,.7)+poly(t,col,C.ink,.9)
+}
+function azRotor(){
+ const ringP=(r,a,z)=>proj([r*Math.sin(a*rad),r*Math.cos(a*rad),z]);
+ // gear disc & web bolted to shaft flange, entire driven wheel shares A.
+ let s='<g id="rotorIso">'+cylinderZ(M.azGear-1.875,M.zGearBottom,M.zGearTop,C.gold);
+ s+=poly(outlineGear(M.zA,M.azGear,state.A,(r,a)=>ringP(r,a,M.zGearTop)),C.gold,C.ink,.75);
+ s+=cylinderZ(M.azGear-25,M.zGearTop,M.zGearTop+3,"#d4a669");
+ for(let a of [35,155,275]){
+  s+=line(ringP(28,state.A+a,39),ringP(M.azGear-17,state.A+a,39),C.dark,6);
+  s+=circle(ringP(M.azGear-18,state.A+a,39),4,C.teal,C.ink,.8)
+ }
+ s+=poly([ringP(M.azGear-29,state.A-5,39),ringP(M.azGear-4,state.A,39),ringP(M.azGear-29,state.A+5,39)],C.orange,C.ink,.6);
+ s+=cylinderZ(34,39,47,C.gold);
+ s+=cylinderZ(M.azShaftR,47,M.zBearingTop,C.gold);
+ s+=line(ringP(10,state.A,48),ringP(10,state.A,99),C.orange,2.4);
+ return s+'</g>';
+}
+function side(){let k=Math.min(.88,390/(M.H+M.zDeck+45),235/extent()),o=[310,455-k*(M.H+M.zDeck)];const draw=(x,y)=>b2(o,x,y,state.h,k);let y=o[1]+M.H*k;
+ let apex=draw(0,0);let s=line([36,apex[1]],[584,apex[1]],C.mute,.9,"4 5")+text([36,apex[1]-8],"Horizontal acuan",11,C.mute,"start");
+ const rz=z=>y+(M.zDeck-z)*k, rr=(r,z0,z1,fill)=>poly([[o[0]-r*k,rz(z1)],[o[0]+r*k,rz(z1)],[o[0]+r*k,rz(z0)],[o[0]-r*k,rz(z0)]],fill,C.ink,1);
+ s+=poly([[o[0]-10,o[1]-7],[o[0]+10,o[1]-7],[o[0]+22,y],[o[0]-22,y]],C.steel,C.ink,1);
+ s+=rr(M.base,0,10,C.dark)+rr(26,10,26,C.steel);
+ for(let sign of [-1,1])s+=poly([[o[0]+sign*(M.postR-9)*k,rz(10)],[o[0]+sign*(M.postR+9)*k,rz(10)],[o[0]+sign*(M.postR+9)*k,rz(100)],[o[0]+sign*(M.postR-9)*k,rz(100)]],C.steel,C.ink,1);
+ s+=rr(M.azGear,26,36,C.gold)+rr(M.azShaftR,26,M.zBearingTop,C.gold)+rr(M.base,100,110,C.ink)+rr(95,110,129,C.steel)+rr(M.deck,129,139,"#d5e8df");
+ s+=text([o[0]+M.base*k+8,rz(139)+3],"Deck putar",10,C.teal,"start",true);
+ s+=text([o[0]+M.base*k+8,rz(105)+3],"Dial tetap",10,C.ink,"start",true);
+ s+=text([o[0]+M.base*k+8,rz(31)+3],"Gear putar",10,C.gold,"start",true);
+ s+=line([o[0],o[1]],[o[0],y+100],C.teal,1.2,"5 5");
+ s+=balance2(draw)+plate(draw)+scope2(draw)+ruler(draw);s+=circle(o,5,"#fff",C.orange,1.4)+circle(o,2,C.orange,C.orange);
+ s+=text([o[0]+12,o[1]-11],"O · poros tetap di ujung siku",11,C.orange,"start",true)+text([20,489],"Sisi baca "+state.face.replace("right","kanan").replace("left","kiri")+" · elevasi "+format(state.h)+" · O "+M.H+" mm dari deck",12,C.teal,"start",true);
+ $("side").innerHTML=s;return s}
+function top(){let o=[310,208],k=Math.min(.8,170/M.base,190/extent()),r=M.base*k,dd=M.deck*k;
+ let s='<g id="fixedTop">'+circle(o,r,"#19323e",C.ink,1.2);
+ const pa=(r,a)=>[o[0]+r*Math.sin(a*rad),o[1]-r*Math.cos(a*rad)];
+ for(let a=0;a<360;a++){let ma=a%10===0;s+=line(pa((M.base-5)*k,a),pa((M.base-(ma?12:a%5===0?9:7))*k,a),"#e0e7e4",ma?1.1:.55);if(a%30===0)s+=text(a===90?[o[0]+r+17,o[1]-14]:pa(M.base*k+18,a),String(a)+"°",9,C.ink)}
+ for(const [a,txt] of [[0,"U"],[90,"T"],[180,"S"],[270,"B"]])s+=text(a===90?[o[0]+r+34,o[1]+22]:pa(r+43,a),txt,12,C.teal,"middle",true);
+ s+=line(pa((M.base+6)*k,90),pa(M.azKnobR*k,90),C.gold,4)+circle(pa(M.azKnobR*k,90),11,C.ink,C.ink)+text(pa(M.azKnobR*k,90),"A",9,"white","middle",true);
+ s+='</g><g id="movingTop">'+circle(o,dd,"#d5e8df",C.teal,1.1);
+ const loc=(l,v)=>{let a=state.A*rad;v*=carrierSign();return [o[0]+k*(l*Math.sin(a)+v*Math.cos(a)),o[1]-k*(l*Math.cos(a)-v*Math.sin(a))]};
+ let h=state.h*rad, rear=-M.R*Math.cos(h),front=M.R*Math.sin(h);
+ s+=poly([loc(-72,30),loc(35,30),loc(35,110),loc(-72,110)],"#879fa5",C.ink,1);
+ s+=line(loc(0,0),loc(0,112),C.gold,5);
+ s+=poly([loc(rear,-3),loc(front,-3),loc(front,3),loc(rear,3)],C.cream,C.ink,2);
+ s+=poly([loc(-(180+state.shift)*Math.cos(h)+24*Math.sin(h),-37),loc(-(25+state.shift)*Math.cos(h)+24*Math.sin(h),-37),loc(-(25+state.shift)*Math.cos(h)+24*Math.sin(h),-7),loc(-(180+state.shift)*Math.cos(h)+24*Math.sin(h),-7)],C.dark,C.ink,.8);
+ s+=line(o,pa(M.deck*k,state.A),C.orange,2.2)+poly([pa((M.base-2)*k,state.A),pa((M.base-22)*k,state.A-3.5),pa((M.base-22)*k,state.A+3.5)],C.orange,C.orange,.8);
+ // Reference marks on upper deck travel with the Rubu; lower graduations never move.
+ for(let a of [35,155,275]){let p=pa((M.deck-22)*k,state.A+a);s+=circle(p,3.4,C.teal,C.ink,.7);}
+ 
+ if(B.mass>0){let xx=[B.x-B.weightW/2,B.x+B.weightW/2],yy=[B.y-B.weightL/2,B.y+B.weightL/2],ls=[B.l-16,B.l+16],ff=[];for(let x of xx)for(let y of yy)ff.push(-x*Math.cos(h)+y*Math.sin(h));let lo=Math.min(...ff),hi=Math.max(...ff);s+=poly([loc(lo,ls[0]),loc(hi,ls[0]),loc(hi,ls[1]),loc(lo,ls[1])],"#a6b3b6",C.ink,1);}
+ s+=line(loc(-30,82),loc(M.elKnobF,82),C.gold,4)+circle(loc(M.elKnobF,82),11,C.ink,C.ink);
+ 
+ s+=circle(o,5,C.teal,C.ink)+text([o[0]+10,o[1]-9],"O",11,C.ink,"start",true);
+ s+=text(loc(M.elKnobF,82),"E",9,"white","middle",true);
+ s+="</g>";
+ s+=text([20,24],"Biru tua: dial tengah tetap · hijau: deck atas putar",12,C.ink,"start",true);
+ // Show an unambiguous plan-view face/reader location, outside the plate.
+ const f=loc(6,-124), t=loc(6,-62);
+ s+=arrow(f,t,C.teal,2.6)+circle(f,6,"#ffffff",C.teal,2);
+ s+=text([20,395],"Panah hijau: pengamat pada sisi baca "+(state.face==="right"?"KANAN":"KIRI"),12,C.teal,"start",true);
+ s+=text([20,413],"E · elevasi ikut deck   A · azimut tetap di bawah",12,C.teal,"start",true);
+ $("top").innerHTML=s}
+function iso(){
+ let s='<defs><radialGradient id="floor"><stop stop-color="#90a5a5" stop-opacity=".21"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><ellipse cx="430" cy="635" rx="270" ry="53" fill="url(#floor)"/>';
+ const ringP=(r,a,z=M.zDialTop)=>proj([r*Math.sin(a*rad),r*Math.cos(a*rad),z]);
+ // Lower chassis and three pillars are anchored to ground. No state.A in these points.
+ s+='<g id="fixedIso">';
+ for(let a of [20,140,260]){let p=[(M.base-20)*Math.sin(a*rad),(M.base-20)*Math.cos(a*rad),0],q=[p[0],p[1],-15];s+=line(proj(p),proj(q),C.gold,8)+circle(proj(q),7,C.dark,C.ink,.6)}
+ s+=cylinderZ(M.base,0,10,"#19323e")+cylinderZ(31,10,26,C.steel);
+ // Far posts behind the rotor; near posts added after rotor as a separate stationary group.
+ const posts=[20,140,260].map(a=>[M.postR*Math.sin(a*rad),M.postR*Math.cos(a*rad)]);
+ for(let p of posts.filter(p=>viewDepth([...p,0])<=0))s+=verticalAt(...p,M.postRad,10,M.zDialBottom,C.steel);
+ s+='</g>'+azRotor()+azDrive(state.cut);
+ s+='<g id="frontPosts">';
+ for(let p of posts.filter(p=>viewDepth([...p,0])>0))s+=verticalAt(...p,M.postRad,10,M.zDialBottom,C.steel);
+ // In operation a guard wraps this gap. Open technical view by default.
+ if(!state.cut){
+ const a=state.cam-90,b=state.cam+90,outer=z=>pathPts(70,t=>ringP(M.base-7,a+(b-a)*t,z));
+ s+=poly([...outer(10),...outer(100).reverse()],"#81979d",C.ink,1.2)
+ // redraw fixed shaft and knob projecting past guard
+ s+=cylBetween([0,M.base-6,M.zKnob],[0,M.azKnobR-16,M.zKnob],5,"lateral",C.gold,0)+dialKnob([0,M.azKnobR-16,M.zKnob],[0,M.azKnobR,M.zKnob],"lateral","A",0);
+ }
+ s+='</g><g id="fixedScaleIso">'+cylinderZ(M.base,M.zDialBottom,M.zDialTop,"#19323e");
+ for(let a=0;a<360;a++){s+=line(ringP(M.base-5,a),ringP(M.base-(a%10===0?12:a%5===0?9:7),a),"#e0e7e4",a%10===0?1.05:.5);
+ if(a%30===0)s+=text(ringP(M.base-2,a),a,9,"#ffffff")}
+ // Large moment-carrying bearing, fixed race at dial; upper race bolts to deck.
+ s+=cylinderZ(95,M.zDialTop,M.zBearingTop,C.steel)+'</g>';
+ s+='<g id="movingIso">'+cylinderZ(M.deck,M.zBearingTop,M.zDeck,"#d5e8df");
+ // Index is attached to upper deck, points down to the fixed scale.
+ s+=poly([ringP(M.deck-19,state.A-3,M.zDeck),ringP(M.base-11,state.A-3,M.zDeck),ringP(M.base-2,state.A,M.zDialTop+2),ringP(M.base-11,state.A+3,M.zDeck),ringP(M.deck-19,state.A+3,M.zDeck)],C.orange,C.ink,.8);
+ for(let a of [35,155,275])s+=circle(ringP(M.deck-19,state.A+a,M.zDeck),3.5,C.teal,C.ink,.6);
+ const rear=viewDepth(carrierWorld(0,50,0))>viewDepth(carrierWorld(0,0,0));
+ const draw=(x,y)=>proj(b3(x,y,rear?3:-3));
+ if(!rear){s+=mountBody()+rearGear()+gearElevation();s+=plate(draw,true,false);s+=ruler((x,y)=>proj(b3(x,y,-7)),true,true)}
+ else{s+=plate(draw,true,true)+rearGear()+mountBody()+gearElevation()}
+ s+=balance3()+cylinderScope();
+ let apex=proj(b3(0,0,-7)),hub=proj(carrierWorld(0,111,M.zDeck+M.H));
+ let elp=proj(carrierWorld(M.elKnobF,82,M.zDeck+M.H-M.gear-M.pinion)),azp=proj(aw(0,M.azKnobR,M.zKnob));
+ s+=dialKnob([M.elKnobF+16,82,M.zDeck+M.H-M.gear-M.pinion],[M.elKnobF,82,M.zDeck+M.H-M.gear-M.pinion],"fore","h");
+ if(!rear)s+=circle(apex,5.5,C.steel,C.ink,1);
+ s+='</g>';
+ function call(pt,x,y,label,align="start"){return line(pt,[x,y],C.mute,.85)+circle(pt,2.6,C.teal,C.teal,.5)+text([x+(align==="start"?4:-4),y-6],label,12,C.ink,align,true)}
+ s+=call(rear?hub:apex,830,Math.max(75,(rear?hub:apex)[1]-15),rear?"O · poros + flange":"O · poros elevasi","end");
+ if(B.mass>0){let p=proj(b3(B.x,B.y,B.l));let x=p[0]>430?830:25;s+=call(p,x,315,"Pemberat tepi "+num(B.mass)+" kg",x===830?"end":"start");}
+ let opt=proj(b3(180+state.shift,-24,-22));s+=call(opt,opt[0]<430?25:830,230,"Okuler +"+state.shift+" mm",opt[0]<430?"start":"end");
+ s+=call(elp,elp[0]>430?830:25,385,"Knob elevasi",elp[0]>430?"end":"start");
+ // All lower labels use absolute geometry, not the A-dependent carrier.
+ s+=call(ringP(M.deck-2,state.cam+50,M.zDeck),25,488,"Deck atas · PUTAR","start");
+ s+=call(ringP(M.base-1,state.cam-42,M.zDialTop),830,505,"Dial skala · TETAP","end");
+ if(state.cut)s+=call(ringP(M.azGear-5,state.cam+20,M.zGearTop),25,612,"Roda gigi bawah · PUTAR","start");
+ s+=call(azp,azp[0]>430?830:25,677,"Knob azimut bawah · TETAP",azp[0]>430?"end":"start");
+ s+=call(ringP(M.base,state.cam-60,5),830,710,"Chassis bawah · TETAP","end");
+ s+=text([18,25],rear?"Sisi mekanik "+(state.face==="right"?"kiri":"kanan")+" · rangka dan gear":"Sisi baca "+(state.face==="right"?"kanan":"kiri")+" · kisi tetap terbuka",13,C.teal,"start",true);
+ s+=text([18,45],state.cut?"Gear bawah dan deck atas seporos; skala di tengah tidak bergerak.":"Pelindung gear ditampilkan. Knob bawah tetap di rangka.",11,C.mute,"start");
+ $("iso").innerHTML=s}
+function mech(){
+ const T=(x,y,v,sz=14,fill=C.ink,b=true)=>text([x,y],v,sz,fill,"start",b);
+ const R=(x,y,w,h,fill)=>poly([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],fill,C.ink,1);
+ let s=T(24,30,"A · Pemberat kompak di sisi kosong",18)+T(588,30,"B · Mesin azimut tiga lapis",18)+line([550,42],[550,670],"#d5dfde",1);
+ let k=Math.min(.96,215/Math.max(M.R,182+state.shift)),o=[237,215],D=(x,y)=>[o[0]+k*x,o[1]+k*y],f=(r,a)=>D(r*Math.cos(a*rad),r*Math.sin(a*rad));
+ s+=plate(D,false)+balance2(D)+scope2(D)+poly(pathPts(90,t=>f(M.gear,90*t)),"none",C.gold,4,false);
+ s+=circle(o,8,C.steel,C.ink)+T(o[0]-18,o[1]+17,"O",14,C.orange);
+ let p=D(B.remX/B.total,B.remY/B.total);
+ s+=line(o,p,C.orange,1.7,"4 3")+circle(p,4,C.orange,C.ink,.8);
+ // The bidirectional optical line is parallel to board x at y=-24, outside ballast across second straight edge.
+ s+=line(D(-165,-24),D(183+state.shift,-24),C.teal,1.2,"5 4");
+ s+=T(25,83,"Jalur optik tetap bebas dari pemberat",13,C.teal);
+ s+=line([120,88],D(-100,-24),C.mute);
+ if(B.mass>0){let c=D(B.x,B.y);s+=T(25,123,"Ballast "+num(B.mass)+" kg",14,C.ink)+T(25,144,"Dibaut pada rangka tepi kosong",12,C.mute);s+=line([118,150],c,C.mute,1)}
+ s+=T(25,482,"Momen maksimum 0°–90° (estimasi)",13,C.ink);
+ s+=T(25,507,"Tanpa pemberat "+num(B.peak0)+" N·m · dengan "+num(B.peak)+" N·m",13,C.orange);
+ s+=T(25,530,"Massa bergerak "+num(B.total)+" kg",13,C.teal);
+ s+=T(25,554,"Massa optik dan pemberat sama tidak berarti momen sama.",11,C.mute,false);
+ s+=T(25,574,"Garis putus-putus: jalur optik / titik berat perkiraan.",11,C.mute,false);
+ s+=T(25,606,"Sektor Z"+M.zH+" · pitch R"+M.gear+" · pinion Z18",12,C.ink);
+ s+=T(25,628,"Jarak pusat O–pinion "+num(M.gear+M.pinion,1)+" mm",12,C.ink);
+ // Cross section with fixed heights, changing diameters.
+ const cx=820,q=Math.min(.82,192/(M.base+60)),y0=295,y=z=>y0-q*z,rect=(x,w,z0,z1,col)=>R(cx+x*q,y(z1),w*q,(z1-z0)*q,col);
+ s+=T(588,62,"Potongan vertikal · knob tidak ikut berputar",14);
+ s+=rect(-M.base,2*M.base,0,10,C.dark)+rect(-26,52,10,26,C.steel);
+ s+=rect(-M.postR-9,18,10,100,C.steel)+rect(M.postR-9,18,10,100,C.steel);
+ s+=rect(-M.azGear-1.5,2*M.azGear+3,26,36,C.gold)+rect(-34,68,36,47,C.gold)+rect(-12.5,25,26,129,C.gold);
+ let rs=M.azGear+13.5;
+ s+=rect(rs-15,30,26,36,C.gold)+rect(rs-22.5,45,36,100,"#65838c");
+ s+=line([cx+(rs+22.5)*q,y(62)],[cx+(M.azKnobR-16)*q,y(62)],C.gold,6)+rect(M.azKnobR-16,16,40,84,C.ink);
+ s+=rect(-M.base,2*M.base,100,110,C.ink)+rect(-95,190,110,129,C.steel)+rect(-M.deck,2*M.deck,129,139,"#d5e8df");
+ s+=line([cx,y(31)],[cx,y(139)],C.orange,2,"4 3");
+ s+=T(588,105,"Deck putar Ø"+2*M.deck,13,C.teal)+line([705,107],[cx-(M.deck-15)*q,y(139)],C.mute);
+ s+=T(588,132,"Dial tetap Ø"+2*M.base,13,C.ink)+line([705,134],[cx-(M.base-15)*q,y(105)],C.mute);
+ s+=T(588,160,"Bearing penumpu",11,C.mute)+line([730,162],[cx-55*q,y(121)],C.mute);
+ s+=T(588,320,"Gear Z"+M.zA+" putar · pitch Ø"+2*M.azGear+" mm",13,C.gold);
+ s+=T(588,342,"Chassis tetap; poros pusat Ø25 mm (usulan)",12,C.mute);
+ s+=line([580,354],[1080,354],"#d5dfde",1)+T(588,378,"Tampak atas mesin bawah",14);
+ let c=[820,522],k2=Math.min(.75,132/M.base),ag=(r,a)=>[c[0]+r*k2*Math.sin(a*rad),c[1]-r*k2*Math.cos(a*rad)];
+ s+=circle(c,M.base*k2,"#e6eae7",C.ink,1)+poly(outlineGear(M.zA,M.azGear,state.A,ag),C.gold,C.ink,.7)+circle(c,(M.azGear-23)*k2,"#d5b88b",C.ink,.8)+circle(c,28*k2,C.dark,C.ink)+circle(c,12.5*k2,C.gold,C.ink);
+ for(let a of [35,155,275])s+=line(ag(28,a+state.A),ag(M.azGear-17,a+state.A),C.dark,5);
+ for(let a of [20,140,260])s+=circle(ag(M.postR,a),9*k2,C.steel,C.ink,1);
+ let ap=[c[0]+rs*k2,c[1]],pp=(r,a)=>[ap[0]+r*k2*Math.cos(a*rad),ap[1]+r*k2*Math.sin(a*rad)];
+ s+=flatGear(18,13.5,-state.A*M.zA/18+10,pp,ap)+line(c,ap,C.teal,1,"4 3");
+ s+=line([ap[0]+9,ap[1]],[1046,ap[1]],C.gold,6)+R(1046,ap[1]-18,16,36,C.ink);
+ s+=T(590,670,"Pusat pinion tetap · roda bawah dan deck seporos",12,C.teal);
+ $("mech").innerHTML=s;
+}
+function rows(){
+ return [
+ ["Pelat Rubu’","1","Al 6061-T6; R"+M.R+" × 6 mm, kisi R"+num(M.G,1)+", garis baca R"+num(M.S,1)+". Massa pelat ideal "+num(B.plate)+" kg; verifikasi kekakuan."],
+ ["Rangka kipas dan rusuk","1 set","Al 6061-T6 6 mm awal, rusuk 20 × 6 mm; rangka sampai R"+(M.R-9)+" mm; massa estimasi "+num(B.frame)+" kg. Hub dan penguat harus sambung ke rangka."],
+ ["Teleskop + dudukan","1 set","Panjang model 155 mm, massa input "+num(state.scopeMass)+" kg; geser "+state.shift+" mm dari posisi P1.8. Sumbu optik offset 22 mm ke sisi baca agar bebas bidang gear; rel jembatan kaku berjangkar pada rusuk, clamp 2 titik. Cek alinyemen optik dan clearance aktual."],
+ ["Braket ballast tepi kosong","1 set","Braket L berbaut ke rusuk belakang tepi siku yang tidak memiliki teleskop; tidak menutup kisi baca. Massa braket perkiraan "+num(B.bracket)+" kg."],
+ ["Pemberat baja dengan pengunci","1 set",state.cwMode==="off"?"Dilepas dalam simulasi":"Baja padat "+num(B.mass)+" kg; lebar 36 × tebal lateral 32 × panjang "+num(B.weightL,1)+" mm; pusat pada y="+state.reach+" mm sepanjang tepi kedua. Gunakan baut penahan dan klem positif ke rangka; uji aktual."],
+ ["Poros O + hub + rem","1 set","Ø20 mm awal, 2 × 6004-2RS (20×42×12); flange berpasak Ø72 awal. Cek momen lentur, rating beban dan kekakuan, jangan bor ujung pelat."],
+ ["Sektor elevasi","1","Baja m1,5 PA20°, Z"+M.zH+" ekuiv.; pitch Ø"+2*M.gear+", luar Ø"+(2*M.gear+3)+"; "+(M.zH/4+8)+" pitch, muka 10 mm awal."],
+ ["Pinion elevasi","1","Z18, m1,5 PA20°, pitch Ø27; jarak pusat "+num(M.gear+13.5,1)+" mm."],
+ ["Rel busur dan rol","1 set","Rel R"+M.rail+" mm, busur 108°, dua rol Ø24 awal, pisahkan bidang gear/rel."],
+ ["Kolom, gusset, plat kaki","1 set","Kolom 60×40×4 awal; O setinggi "+M.H+" mm dari deck, gusset 6 mm; plat kaki 152×92×12. Cek ulang kekakuan."],
+ ["Reduktor elevasi + knob","1 set","Worm 30:1, ekstensi poros Ø10, knob Ø45. Resolusi nominal "+num(360/M.ratioH,3)+"°/putaran; housing pada sisi mekanik."],
+ ["Chassis & dial tetap","2","Al Ø"+state.diam+" × 10 mm masing-masing; dial skala 0–360°, tiga pilar Ø18 × 90 mm awal pada R"+M.postR+"."],
+ ["Deck atas","1","Al Ø"+(2*M.deck)+" × 10 mm; flange menyatu dengan poros pusat."],
+ ["Roda gigi azimut bawah","1","Z"+M.zA+", m1,5 PA20°, pitch Ø"+2*M.azGear+", luar Ø"+(2*M.azGear+3)+", tebal muka 10 mm awal; hub berpasak."],
+ ["Pinion azimut + reduktor","1 set","Z18 m1,5 PA20°; jarak pusat "+num(M.azGear+13.5,1)+" mm; worm 30:1 output vertikal. Housing tetap di bawah dial."],
+ ["Knob azimut + ekstensi","1 set","Ø45, pusat pada radius "+M.azKnobR+" mm; tetap terhadap chassis."],
+ ["Poros pusat & bearing","1 set","Poros Ø25 awal; bearing meja Ø190–200 mm awal, pengarah bawah dan susunan locating/floating. Verifikasi rating momen terutama untuk ukuran besar."],
+ ["Pengunci dan pelindung","1 set","Rem elevasi independen, klem azimut, stop 0–90°, kopling positif, cover semua titik jepit."],
+ ["Penggaris, penanda, kaki perata","1 set","Penggaris panjang "+(M.R-2)+" mm; tiga kaki perata M10 dan waterpass dua sumbu."],
+ ["Fastener dan kalibrasi","1 set","Baut, pasak, ring penahan dan spacer. Finalisasi toleransi, torsi, dan uji fisik berdasarkan ukuran/massa nyata."]
+ ];
+}
+function initBOM(){ $("downloadBOM").onclick=()=>{let csv="\uFEFF"+[["Komponen","Jumlah","Spesifikasi / fungsi"],...rows()].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")).join("\r\n");let u=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));let a=document.createElement("a");a.href=u;a.download="Mujayyab_Universal_P1.10_Spesifikasi.csv";a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}}
+function specs(){
+ let minD=Math.max(340,2*M.R-80);
+ $("radiusR").value=String(state.radius);$("diamA").value=String(state.diam);
+ for(let o of $("diamA").options)o.disabled=+o.value<minD;
+ $("sizeInfo").textContent="Diameter minimum rancangan "+diameters.find(d=>d>=minD)+" mm untuk R"+M.R+". Bukan kriteria stabilitas tervalidasi.";
+ $("scopeBack").max=Math.min(80,M.R-142);$("scopeBack").value=state.shift;$("scopeOut").textContent="+"+state.shift+" mm";
+ $("scopeMass").value=state.scopeMass;$("scopeMassOut").textContent=num(state.scopeMass)+" kg";
+ $("reach").min=B.yMin;$("reach").max=B.yMax;$("reach").disabled=state.cwMode==="off";$("reach").value=state.reach;$("reachOut").textContent=state.reach+" mm";
+ $("cwMode").value=state.cwMode;$("cwMass").disabled=state.cwMode!=="manual";$("cwMass").max=B.maxMass;$("cwMass").value=B.mass;$("cwOut").textContent=num(B.mass)+" kg";
+ $("balanceInfo").textContent=(B.requested>B.mass+1e-8?"Massa dibatasi ruang tepi: maksimum "+num(B.maxMass)+" kg. ":"")+"Momen elevasi saat ini "+num(Math.abs(B.torque(state.h)),3)+" N·m; maksimum 0°–90° "+num(B.peak,3)+" N·m (tanpa ballast "+num(B.peak0,3)+"). Massa bergerak "+num(B.total)+" kg. Tidak seimbang penuh.";
+ $("ratioH").textContent=num(360/M.ratioH,3)+"° / putaran";$("ratioA").textContent=num(360/M.ratioA,3)+"° / putaran";
+ $("dimTable").innerHTML=[
+ ["Pelat / kisi / skala","R"+M.R+" / "+num(M.G,1)+" / "+num(M.S,1)+" mm"],["Alas & dial / deck","Ø"+state.diam+" / Ø"+2*M.deck+" mm"],["Tinggi O dari deck",M.H+" mm"],["Pitch sektor / pinion","Ø"+2*M.gear+" / Ø27 mm"],["Pitch gear bawah / pinion","Ø"+2*M.azGear+" / Ø27 mm"],["Jarak pusat gear elevasi / azimut",num(M.gear+13.5,1)+" / "+num(M.azGear+13.5,1)+" mm"],["Geser optik / pusat ballast sepanjang sisi",state.shift+" / "+state.reach+" mm"],["Ballast padat / kapasitas ruang",num(B.mass)+" / "+num(B.maxMass)+" kg"],["Ukuran ballast","36 × 32 × "+num(B.weightL,1)+" mm"],["Massa beban estimasi",num(B.total)+" kg"],["Resolusi 1/40 putaran",num(360/M.ratioH*60/40,3)+"′ / "+num(360/M.ratioA*60/40,3)+"′"]
+ ].map(([a,b])=>"<tr><td>"+a+"</td><td>"+b+"</td></tr>").join("");
+ $("calcDetail").innerHTML="<p>Pelat seragam 6 mm, densitas aluminium 2,70 g/cm³ → massa "+num(B.plate)+" kg, pusat x=y=4R/(3π). Rangka perkiraan "+num(B.frame)+" kg, hub "+num(B.hub)+" kg. Teleskop "+num(state.scopeMass)+" kg di x="+num(103.5+state.shift,1)+", y=−24, lateral −22 mm. Ballast baja "+num(B.mass)+" kg berada di x=−24, y="+state.reach+", lateral +22 mm. Braket diperkirakan "+num(B.bracket)+" kg.</p><p>Vektor momen massa awal ("+num(B.mx,1)+", "+num(B.my,1)+") kg·mm; dengan ballast ("+num(B.remX,1)+", "+num(B.remY,1)+") kg·mm. Torsi gravitasi berdasarkan elevasi h: g(−Mx cos h + My sin h)/1000. Maksimum absolut dalam rentang 0°–90° adalah "+num(B.peak)+" N·m (awal "+num(B.peak0)+" N·m). Momen lateral massa dari optik, ballast dan braket saja "+num(B.deltaL,1)+" kg·mm; ini bukan keseimbangan seluruh instrumen.</p><p>Modul gigi 1,5; pinion Z18. Pitch baca 1° Rubu’ "+num(M.S*Math.PI/180,2)+" mm, azimut "+num((M.base-8)*Math.PI/180,2)+" mm. Backlash 0,10 mm setara "+num(.1/M.gear*deg*60,2)+"′ elevasi dan "+num(.1/M.azGear*deg*60,2)+"′ azimut. Nilai nominal bukan akurasi lapangan.</p>";
+ // BOM update only if configuration changed.
+ let key=[state.radius,state.diam,state.shift,state.scopeMass,state.reach,state.cwMode,state.cwManual].join(",");
+ if(specs.prev!==key){specs.prev=key;let body=$("bom").querySelector("tbody");body.innerHTML="";rows().forEach(row=>{let tr=document.createElement("tr");row.forEach(v=>{let td=document.createElement("td");td.textContent=v;tr.appendChild(td)});body.appendChild(tr)})}
+}
+const krot={h:0,A:0};
+function knob(id,k){let p=[50,50],ang=krot[k]*rad;let s=circle(p,45,"#eff2ef",C.ink,1.8)+circle(p,33,C.dark,C.ink,1);
+ for(let a=0;a<360;a+=9){let q=(a*rad),f=r=>[50+r*Math.sin(q),50-r*Math.cos(q)];s+=line(f(36),f(a%45===0?44:40),C.ink,a%45===0?1.5:.7)}
+ s+=line([50,50],[50+29*Math.sin(ang),50-29*Math.cos(ang)],C.gold,4)+circle(p,4,C.gold,C.ink,1);
+ $(id).innerHTML=s;$(id).setAttribute("aria-valuenow",((krot[k]%360+360)%360).toFixed(1))}
+function turn(k,turns){stop();let v=state[k]+turns*360/(k==="h"?M.ratioH:M.ratioA);if(k==="A")v=((v%360)+360)%360;else v=clamp(v,0,90);let delta=k==="A"?turns*360:(v-state[k])*M.ratioH;krot[k]+=delta;state[k]=v;render()}
+function attachKnob(id,k){let el=$(id),prev=null;
+ function ang(e){let p=pos(el,e);return Math.atan2(p.x-50,50-p.y)*deg}
+ el.addEventListener("pointerdown",e=>{prev=ang(e);el.setPointerCapture(e.pointerId)});
+ el.addEventListener("pointermove",e=>{if(prev===null)return;let a=ang(e),d=((a-prev+540)%360)-180;prev=a;turn(k,d/360)});
+ for(let evt of ["pointerup","pointercancel","lostpointercapture"])el.addEventListener(evt,()=>{prev=null});
+ el.addEventListener("keydown",e=>{if(["ArrowRight","ArrowUp","ArrowLeft","ArrowDown"].includes(e.key)){e.preventDefault();turn(k,["ArrowRight","ArrowUp"].includes(e.key)?1/40:-1/40)}})}
+function clamp(n,lo,hi){return Math.min(hi,Math.max(lo,n))}
+function set(k,v){if(!Number.isFinite(v))return;stop();state[k]=k==="A"?clamp(v,0,359.99):k==="h"||k==="theta"?clamp(v,0,90):clamp(v,3,60);render()}
+function render(){configure();specs();
+ $("az").value=state.A;$("azNum").value=state.A.toFixed(2);$("el").value=state.h;$("elNum").value=state.h.toFixed(2);$("theta").value=state.mode==="gravity"?90-state.h:state.theta;$("theta").disabled=state.mode==="gravity";$("cursor").value=state.r;
+ $("azOut").textContent=format(state.A);$("elOut").textContent=format(state.h);$("thetaOut").textContent=format(state.mode==="gravity"?90-state.h:state.theta);$("cursorOut").textContent=state.r.toFixed(1).replace(".",",");
+ $("gravity").classList.toggle("active",state.mode==="gravity");$("manual").classList.toggle("active",state.mode==="manual");
+ $("modeInfo").textContent=state.mode==="gravity"?"Pemberat aktif; penggaris mempertahankan arah vertikal saat pelat berputar.":"Pemberat dilepas; penggaris dan cursor dapat diatur tanpa mengubah elevasi.";
+ $("chipA").textContent="Azimut "+format(state.A);$("chipH").textContent="Elevasi "+format(state.h);$("chipM").textContent="Penggaris "+(state.mode==="gravity"?"gravitasi":"manual");
+ $("status").textContent=state.h>=89.95?"Tepat zenit: azimut arah bidik tidak terdefinisi; sudut deck tetap dapat diubah.":"Azimut: gear bawah dan deck atas berputar seporos; dial tengah, knob azimut dan sumbu pinion tetap. Elevasi tetap diputar di titik O.";
+ $("faceRight").classList.toggle("active",state.face==="right");$("faceLeft").classList.toggle("active",state.face==="left");
+ $("faceRight").setAttribute("aria-pressed",String(state.face==="right"));$("faceLeft").setAttribute("aria-pressed",String(state.face==="left"));
+ $("faceInfo").textContent=state.face==="right"?"Skala dan penggaris kanan; gear, kolom serta knob elevasi di kiri belakang. Knob azimut bawah tidak ikut berpindah.":"Konfigurasi asli: skala dan penggaris kiri; gear dan penyangga di kanan. Azimut bawah tidak berubah.";
+ $("cutaway").textContent=state.cut?"Tampilkan pelindung":"Buka tampilan mesin";$("cutaway").setAttribute("aria-pressed",String(state.cut));side();top();iso();mech();knob("knobH","h");knob("knobA","A")
+}
+for(let [id,k] of [["radiusR","radius"],["diamA","diam"],["scopeBack","shift"],["scopeMass","scopeMass"],["reach","reach"],["cwMass","cwManual"]])$(id).addEventListener(id==="radiusR"||id==="diamA"?"change":"input",e=>{stop();state[k]=+e.target.value;render()});
+ $("cwMode").addEventListener("change",e=>{stop();state.cwMode=e.target.value;if(state.cwMode==="manual")state.cwManual=Math.round(B.mass*20)/20;render()});
+for(let [id,k] of [["az","A"],["el","h"],["theta","theta"],["cursor","r"]])$(id).addEventListener("input",e=>set(k,+e.target.value));
+for(let [id,k] of [["azNum","A"],["elNum","h"]])$(id).addEventListener("change",e=>{if(e.target.value.trim()!=="")set(k,+e.target.value);else render()});
+document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>set("A",+b.dataset.a));document.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>set("h",+b.dataset.h));
+$("gravity").onclick=()=>{state.mode="gravity";render()};$("manual").onclick=()=>{state.theta=90-state.h;state.mode="manual";render()};
+function cameraFor(side,angle){return (state.A+(side==="right"?angle:-angle)+360)%360}
+function setFace(face){stop();state.face=face;state.cam=cameraFor(face,75);render()}
+$("faceRight").onclick=()=>setFace("right");$("faceLeft").onclick=()=>setFace("left");
+$("observerView").onclick=()=>{state.cam=cameraFor(state.face,138);render()};
+$("readView").onclick=()=>{state.cam=cameraFor(state.face,75);render()};
+$("rearView").onclick=()=>{state.cam=cameraFor(state.face,-75);render()};$("cutaway").onclick=()=>{state.cut=!state.cut;render()};$("camera").onclick=()=>{state.cam=(state.cam+45)%360;render()};$("reset").onclick=()=>{stop();krot.h=0;krot.A=0;Object.assign(state,{A:120,h:40,theta:50,r:36,mode:"gravity",cam:195,cut:true,face:"right",radius:220,diam:360,shift:40,scopeMass:.35,reach:125,cwMode:"auto",cwManual:.35});render()};
+// Pointer controls: local coordinates from inverse SVG screen CTM.
+function pos(svg,evt){const p=svg.createSVGPoint();p.x=evt.clientX;p.y=evt.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+let drag={};for(const [id,k] of [["top","A"],["side","h"]]){let s=$(id);s.addEventListener("pointerdown",e=>{stop();let p=pos(s,e);drag[id]={x:p.x,y:p.y,A:state.A,h:state.h};s.setPointerCapture(e.pointerId);if(id==="top"&&Math.hypot(p.x-310,p.y-208)>12){let a=Math.atan2(p.x-310,208-p.y)*deg;set("A",((a%360)+360)%360)}});s.addEventListener("pointermove",e=>{if(!drag[id])return;let p=pos(s,e);if(id==="top"){if(Math.hypot(p.x-310,p.y-208)>12){let a=Math.atan2(p.x-310,208-p.y)*deg;set("A",((a%360)+360)%360)}}else{let d=drag[id];set("h",d.h+(d.y-p.y)*.45)}});for(const ev of ["pointerup","pointercancel","lostpointercapture"])s.addEventListener(ev,()=>delete drag[id])}
+let raf=0,t0=0,tLast=0;function stop(){if(raf)cancelAnimationFrame(raf);raf=0;$("animate").textContent="Simulasi ayunan"}function step(t){if(!t0)t0=t;if(!tLast||t-tLast>=45){state.h=45-45*Math.cos((t-t0)/2000);state.A=(Math.round((120+(t-t0)/35)*10)/10)%360;render();tLast=t}raf=requestAnimationFrame(step)}
+$("animate").onclick=()=>{if(raf)stop();else{t0=0;tLast=0;$("animate").textContent="Hentikan simulasi";raf=requestAnimationFrame(step)}};attachKnob("knobH","h");attachKnob("knobA","A");document.querySelectorAll("[data-turn]").forEach(e=>e.onclick=()=>{let [k,t]=e.dataset.turn.split(",");turn(k,+t)});render();initBOM();
+window.MujayyabDemo={project:proj,positions:()=>({O:world(0,0,M.zDeck+M.H),E:carrierWorld(M.elKnobF,82,M.zDeck+M.H-M.gear-M.pinion),A:aw(0,M.azKnobR,M.zKnob),pinE:carrierWorld(0,21,M.zDeck+M.H-M.gear-M.pinion),pinA:aw(0,M.azGear+M.pinion,M.zPin),rotorMark:world(100,0,M.zGearTop),deckMark:world(100,0,M.zDeck)}),get state(){return {...state}},geometry:b3,model:M,set,render,turn,setFace,balance:()=>({...B}),setConfig:(o)=>{stop();Object.assign(state,o);render()},rows};})();
+</script>
+</body></html>
